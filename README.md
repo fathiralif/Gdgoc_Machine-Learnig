@@ -2,7 +2,7 @@
 
 Analisis end-to-end waktu pengiriman Zomato: data cleaning, EDA, visualisasi, regresi (Machine Learning), dan dashboard interaktif Streamlit. Proyek ini menjawab faktor apa yang memengaruhi waktu pengiriman, kapan keterlambatan paling sering terjadi, dan bagaimana performa kurir berpengaruh.
 
-**Dashboard online:** http://10.9.126.131:8501
+**Dashboard online:** [http://10.9.126.131:8501](https://gdgocmachine-learnig-hunuivdnuifuswkyz6a56q.streamlit.app/)
 **Penulis:** Fathir Alif
 
 ## Dataset
