@@ -58,4 +58,6 @@ Faktor terpenting (Random Forest): rating kurir, pesanan bersamaan, traffic, usi
 - Hubungan yang ditemukan bersifat asosiatif, bukan sebab-akibat.
 
 ## Screenshot Dashboard
-![Dashboard](screenshot.png) screenshot2.png
+![Dashboard](screenshot.png)
+![Dashboard](screenshot2.png)
+
