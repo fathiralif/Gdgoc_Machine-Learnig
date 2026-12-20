@@ -9,12 +9,15 @@ Analisis end-to-end waktu pengiriman Zomato: data cleaning, EDA, visualisasi, re
 Zomato Delivery Operations Analytics Dataset (Kaggle): 45.584 order, 20 kolom, periode 11 Februari - 6 April 2022. Target analisis: `Time_taken (min)` (waktu pengiriman dalam menit).
 
 ## Struktur Repository
-├── notebook.ipynb        # analisis end-to-end (cleaning, EDA, visualisasi, ML)
-├── app.py                # dashboard Streamlit
-├── clean_data.csv        # data hasil cleaning (dipakai dashboard)
-├── Zomato_Dataset.csv    # data mentah
-├── requirements.txt
-└── README.md
+
+```text
+├── notebook.ipynb      # analisis end-to-end (cleaning, EDA, visualisasi, ML)
+├── app.py              # dashboard Streamlit
+├── clean_data.csv      # data hasil cleaning (dipakai dashboard)
+├── Zomato_Dataset.csv  # data mentah
+├── requirements.txt    # daftar library yang dibutuhkan
+└── README.md           # dokumentasi proyek
+```
 
 ## Cara Menjalankan
 1. Install library:
