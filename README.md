@@ -63,4 +63,5 @@ Faktor terpenting (Random Forest): rating kurir, pesanan bersamaan, traffic, usi
 ## Screenshot Dashboard
 ![Dashboard](screenshot.png)
 ![Dashboard](screenshot2.png)
+![Dashboard](screenshot3.png)
 
