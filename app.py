@@ -28,7 +28,7 @@ CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 .stApp { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
-.block-container { padding-top: 1.6rem; padding-bottom: 3rem; max-width: 1280px; }
+.block-container { padding-top: 3.4rem; padding-bottom: 3rem; max-width: 1280px; }
 [data-testid="stHeader"] { background: transparent; }
 #MainMenu, footer { visibility: hidden; }
 
@@ -86,7 +86,7 @@ CSS = """
 [data-testid="stExpander"] { background: #fff; border-radius: 14px; border: 1px solid #EFE8DD; }
 
 /* Insight cards */
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 16px; }
 .icard { background: #fff; border-radius: 16px; padding: 18px 20px; border: 1px solid #EFE8DD;
   box-shadow: 0 2px 14px rgba(27,31,42,.06); }
 .icard .num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
@@ -98,6 +98,21 @@ CSS = """
 .reco .dot { width: 11px; height: 11px; border-radius: 50%; margin-top: 6px; background: var(--c); flex: none; }
 .reco .p { font-size: .9rem; color: #1B1F2A; line-height: 1.5; }
 .foot { text-align: center; color: #9CA3AF; font-size: .8rem; margin-top: 34px; }
+/* Responsif mobile */
+@media (max-width: 768px) {
+  .block-container { padding: 3rem 1rem 2.5rem; }
+  .hero { padding: 24px 22px; border-radius: 18px; }
+  .hero .title { font-size: 1.55rem; }
+  .hero .desc { font-size: .9rem; }
+  .pill { margin: 12px 6px 0 0; font-size: .72rem; padding: 4px 11px; }
+  .kpi { margin-top: 12px; padding: 14px 16px; }
+  .kpi-value { font-size: 1.6rem; }
+  .sec .t { font-size: 1.1rem; }
+  .sec-sub { font-size: .84rem; }
+  .callout { font-size: .88rem; padding: 12px 14px; }
+  .grid { grid-template-columns: 1fr; }
+  .stTabs [data-baseweb="tab"] { padding: 0 12px; height: 42px; font-size: .88rem; }
+}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -293,7 +308,12 @@ with tab1:
                      color_discrete_map=dict(zip(SLOT_ORDER, [TEAL, AMBER, PLUM, RED, NAVY])),
                      category_orders={"Waktu": SLOT_ORDER})
         fig.update_traces(textinfo="percent", textfont_size=12, marker=dict(line=dict(color="white", width=3)))
-        show(style(fig, "Proporsi order per waktu", legend=True))
+        fig = style(fig, "Proporsi order per waktu", legend=True)
+        fig.update_layout(
+            legend=dict(orientation="h", yanchor="top", y=-0.02, x=0.5, xanchor="center"),
+            margin=dict(l=18, r=18, t=58, b=70),
+        )
+        show(fig)
     callout("Periode <b>Dinner Rush (17.00-21.59)</b> paling lambat dengan rata-rata 29,6 menit dan "
             "<b>37,7% pesanan telat</b>, sementara menampung 51% seluruh order. Pagi hanya 1,7% telat. "
             "Variasi antar hari kecil (25,2-27,8 menit), jadi <b>jam lebih menentukan daripada hari</b>.",
